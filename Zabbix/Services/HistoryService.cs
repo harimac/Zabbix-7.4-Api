@@ -7,13 +7,13 @@ using Zabbix.Services.CrudServices;
 
 namespace Zabbix.Services
 {
-    public class HistoryService : GetService<History, HistoryFilterOptions>
+    public class HistoryService : GetService<HistoryFilterOptions>
     {
         public HistoryService(ICore core) : base(core, "history")
         {
         }
 
-        public IEnumerable<string> Clear(IEnumerable<History> histories)
+        public IEnumerable<string> Clear<TEntity>(IEnumerable<TEntity> histories) where TEntity : BaseEntity
         {
             var baseEntities = histories.ToList();
             Checker.CheckEntityIds(baseEntities);
@@ -22,7 +22,7 @@ namespace Zabbix.Services
             return Checker.ReturnEmptyListOrActual(ret);
         }
 
-        public async Task<IEnumerable<string>> ClearAsync(IEnumerable<History> histories)
+        public async Task<IEnumerable<string>> ClearAsync<TEntity>(IEnumerable<TEntity> histories) where TEntity : BaseEntity
         {
             var baseEntities = histories.ToList();
             Checker.CheckEntityIds(baseEntities);

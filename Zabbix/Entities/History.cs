@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System.Runtime.InteropServices.Marshalling;
 
 namespace Zabbix.Entities
 {
@@ -23,29 +24,38 @@ namespace Zabbix.Entities
 
     public class FloatHistory : HistoryBase
     {
+        public static int DataType = 0;
+
         [JsonProperty("value")]
         public float? FloatValue { get; set; }
     }
 
     public class IntegerHistory : HistoryBase
     {
+        public static int DataType = 3;
+
         [JsonProperty("value")]
         public int? IntegerValue { get; set; }
     }
 
     public class StringHistory : HistoryBase
     {
+        public static int DataType = 1;
         
     }
 
     public class TextHistory : HistoryBase
     {
+        public static int DataType = 4;
+
         [JsonProperty("id")]
         public override string? EntityId { get; set; }
     }
 
     public class LogHistory : HistoryBase
     {
+        public static int DataType = 2;
+
         [JsonProperty("id")]
         public override string? EntityId { get; set; }
 
