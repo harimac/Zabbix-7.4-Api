@@ -81,7 +81,7 @@ public class UserService : CrudService<User, UserFilterOptions, UserService.User
 
     public bool Logout()
     {
-        var res =  Core.SendRequest<bool>(new Dictionary<string, string>(), ClassName + ".logout", null);
+        var res =  Core.SendRequest<bool>(new Dictionary<string, string>(), ClassName + ".logout");
         return res;
     }
 
