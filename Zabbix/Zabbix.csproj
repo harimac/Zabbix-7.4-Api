@@ -5,18 +5,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-    <Title>Zabbix 7.2 API Library</Title>
+    <Title>Zabbix 7.4 API Library</Title>
     <Authors>Stefan Hasler</Authors>
     <Company />
 	  <Version>0.1.4</Version>
     <PackageId>$(AssemblyName)7.Api.NET</PackageId>
     <Product />
-    <Description>Library to communicate with the 7.2 Zabbix Api</Description>
+    <Description>Library to communicate with the 7.4 Zabbix Api</Description>
     <Copyright>MIT License</Copyright>
     <PackageProjectUrl></PackageProjectUrl>
     <PackageIcon>zabbix_logo_icon_167937.png</PackageIcon>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/c0c0bird/Zabbix-7.2-Api</RepositoryUrl>
+    <RepositoryUrl>https://github.com/harimac/Zabbix-7.4-Api</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>Zabbix,Api-Library,zabbixapi</PackageTags>
     <IncludeSymbols>False</IncludeSymbols>
@@ -43,7 +43,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
 </Project>
