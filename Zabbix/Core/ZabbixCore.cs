@@ -120,10 +120,11 @@ public class ZabbixCore : IZabbixCore
             string json = JsonConvert.SerializeObject(request, _serializerSettings);
             var requestData = new StringContent(JsonConvert.SerializeObject(request, _serializerSettings), Encoding.UTF8, "application/json");
 
-            // add bearer token
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            using var requestMessage = new HttpRequestMessage(HttpMethod.Post, _url) { Content = requestData };
+            if (string.IsNullOrEmpty(token) == false)
+                requestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-            var response = _httpClient.PostAsync(_url, requestData).Result;
+            using var response = _httpClient.SendAsync(requestMessage).Result;
             response.EnsureSuccessStatusCode();
 
             var responseData = response.Content.ReadAsStringAsync().Result;
@@ -144,10 +145,11 @@ public class ZabbixCore : IZabbixCore
         var request = GetRequest(@params, method, token);
         var requestData = new StringContent(JsonConvert.SerializeObject(request, _serializerSettings), Encoding.UTF8, "application/json");
 
-        // add bearer token
-        _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+        using var requestMessage = new HttpRequestMessage(HttpMethod.Post, _url) { Content = requestData };
+        if (string.IsNullOrEmpty(token) == false)
+            requestMessage.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-        var response = await _httpClient.PostAsync(_url, requestData).ConfigureAwait(false);
+        using var response = await _httpClient.SendAsync(requestMessage).ConfigureAwait(false);
         response.EnsureSuccessStatusCode();
 
         var responseData = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
